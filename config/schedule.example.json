@@ -1,0 +1,7 @@
+{
+  "monday": [
+    {"start":"08:05","end":"09:10","post":"Vie scolaire","shortLabel":"VS"},
+    {"start":"09:10","end":"10:15","post":"Permanence","shortLabel":"PERM."}
+  ],
+  "tuesday": [], "wednesday": [], "thursday": [], "friday": [], "saturday": [], "sunday": []
+}
