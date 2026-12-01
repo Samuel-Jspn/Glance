@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { journalStore } from "../src/widgets/food/journal-store.js";
-import { history } from "../src/widgets/food/sessions.js";
+import { history, replay } from "../src/widgets/food/sessions.js";
 import { totalsFor } from "../src/widgets/food/intake.js";
 import { localFiles } from "./helpers/local-files.js";
 function fixture(t) {
@@ -57,4 +57,11 @@ test("une copie locale relit un enregistrement endommagé",t=>{
  const {files,store,apply,at}=fixture(t);const id=randomUUID();apply("open",{},at,id);
  const file=files.joinPath(files.joinPath(files.documentsDirectory(),"Glance-Food"),id+".json");
  files.writeString(file,"{");assert.equal(store.load(at).seq,1);
+});
+
+test("deux clôtures simultanées rattachent les prises suivantes à la même journée",()=>{
+ const at=new Date(), base={version:1,at:at.toISOString(),sessionId:"first",kind:"close",seq:1};
+ const a={...base,id:randomUUID()},b={...base,id:randomUUID()};
+ const events=[a,b,...[a,b].map(e=>({...base,seq:2,id:randomUUID(),sessionId:e.id,kind:"add",entryId:randomUUID(),category:"rose",grams:"2",recordedAt:base.at}))];
+ const state=replay(events,at);assert.equal(state.sessions.length,2);assert.equal(totalsFor(state.active.entries).total,4);
 });

@@ -63,7 +63,10 @@ function replay(events, now) {
     if (!s) throw Error("Journée introuvable.");
     if (e.kind === "open") continue;
     if (e.kind === "close") {
-      if (s.endedAt) continue;
+      if (s.endedAt) {
+        byId.set(e.id, sessions[sessions.indexOf(s) + 1]);
+        continue;
+      }
       s.endedAt = e.at;
       s.zero = e.zero === true && !s.entries.length;
       const next = session(e.id, e.at);
