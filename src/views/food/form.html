@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Food Tracker · Essai</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f2f2f7;
+        --card: white;
+        --ink: #17171b;
+        --muted: #585861;
+        --line: #c4c4cc;
+        --rose: #a02457;
+        --bleu: #155eb0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111114;
+          --card: #202024;
+          --ink: #f7f7fa;
+          --muted: #b1b1b9;
+          --line: #52525b;
+          --rose: #ff93b9;
+          --bleu: #8cbeff;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          1rem/1.45 -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+      }
+      main {
+        max-width: 32rem;
+        margin: auto;
+        padding: 1.2rem max(1.1rem, env(safe-area-inset-right))
+          max(2rem, env(safe-area-inset-bottom))
+          max(1.1rem, env(safe-area-inset-left));
+      }
+      h1 {
+        font-size: 1.8rem;
+        letter-spacing: -0.035em;
+        margin: 0;
+      }
+      .note,
+      #status {
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+      .note {
+        margin: 0.15rem 0 1.4rem;
+      }
+      h2,
+      legend,
+      label[for="grams"] {
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      h2 {
+        margin: 0;
+      }
+      #total {
+        font-size: 2.85rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+        margin-bottom: 1.25rem;
+        overflow-wrap: anywhere;
+      }
+      fieldset {
+        border: 0;
+        margin: 0 0 1rem;
+        padding: 0;
+        min-width: 0;
+      }
+      legend {
+        margin-bottom: 0.45rem;
+      }
+      .categories {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+      .choice {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding: 0.7rem 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 0.85rem;
+        background: var(--card);
+      }
+      .choice:has(input:checked) {
+        border-color: currentColor;
+        outline: 1px solid currentColor;
+      }
+      .rose {
+        color: var(--rose);
+      }
+      .bleu {
+        color: var(--bleu);
+      }
+      .choice input {
+        accent-color: currentColor;
+        width: 1.1rem;
+        height: 1.1rem;
+      }
+      .choice output {
+        grid-column: 1/-1;
+        color: var(--ink);
+        font-size: 1.25rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      #grams {
+        display: block;
+        width: 100%;
+        margin: 0.4rem 0 0.6rem;
+        padding: 0.7rem 0.8rem;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 0.7rem;
+        font: inherit;
+      }
+      .quick {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.45rem;
+      }
+      button {
+        min-height: 44px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 0.7rem;
+        font: inherit;
+        font-weight: 600;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+      #add {
+        margin-top: 0.9rem;
+        width: 100%;
+        color: var(--card);
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+      #add:disabled {
+        opacity: 0.48;
+      }
+      #status {
+        min-height: 1.5em;
+        margin-bottom: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Food Tracker</h1>
+      <p class="note">Essai local · Utilise des quantités fictives.</p>
+      <h2>Total des essais</h2>
+      <div id="total">—</div>
+      <form id="form">
+        <fieldset>
+          <legend>Catégorie</legend>
+          <div class="categories">
+            <label class="choice rose"
+              ><span>Rose</span
+              ><input
+                type="radio"
+                name="category"
+                value="rose"
+                checked /><output id="rose">—</output></label
+            >
+            <label class="choice bleu"
+              ><span>Bleu</span
+              ><input type="radio" name="category" value="bleu" /><output
+                id="bleu"
+                >—</output
+              ></label
+            >
+          </div>
+        </fieldset>
+        <label for="grams">Quantité en grammes</label>
+        <input
+          id="grams"
+          name="grams"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]*[1-9][0-9]*"
+          required
+          autocomplete="off" />
+        <div class="quick" aria-label="Quantités rapides">
+          <button type="button" value="1">1 g</button
+          ><button type="button" value="5">5 g</button>
+          <button type="button" value="10">10 g</button
+          ><button type="button" value="15">15 g</button>
+        </div>
+        <button id="add" type="submit" disabled>Ajouter</button>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script>
+      const form = document.getElementById("form");
+      const add = document.getElementById("add");
+      const grams = document.getElementById("grams");
+      document.querySelectorAll(".quick button").forEach((button) => {
+        button.onclick = () => {
+          grams.value = button.value;
+        };
+      });
+
+      window.showState = function ({ totals, message, saved }) {
+        for (const key of ["total", "rose", "bleu"]) {
+          document.getElementById(key).textContent = totals
+            ? totals[key] + " g"
+            : "—";
+        }
+        document.getElementById("status").textContent = message;
+        if (saved) grams.value = "";
+      };
+
+      window.waitForAdd = function (reply) {
+        add.disabled = false;
+        form.onsubmit = (event) => {
+          event.preventDefault();
+          if (add.disabled || !form.reportValidity()) return;
+          add.disabled = true;
+          reply({ category: form.elements.category.value, grams: grams.value });
+        };
+      };
+    </script>
+  </body>
+</html>
