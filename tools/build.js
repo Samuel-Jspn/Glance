@@ -3,33 +3,51 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 const root = new URL("../", import.meta.url);
-const { outputFiles } = await build({
-  absWorkingDir: fileURLToPath(root),
-  entryPoints: ["src/widgets/food/pilot.js"],
-  bundle: true,
-  write: false,
-  platform: "neutral",
-  format: "esm",
-  target: "safari16",
-  loader: { ".html": "text" },
-  charset: "utf8",
-  legalComments: "none",
-  banner: {
-    js: "// Food Tracker - Essai | Glance | Données de test uniquement.",
-  },
-});
+async function bundle(entry, filename, name, glyph, banner) {
+  const { outputFiles } = await build({
+    absWorkingDir: fileURLToPath(root),
+    entryPoints: [entry],
+    bundle: true,
+    write: false,
+    platform: "neutral",
+    format: "esm",
+    target: "safari16",
+    loader: { ".html": "text" },
+    charset: "utf8",
+    legalComments: "none",
+    banner: {
+      js: banner,
+    },
+  });
 
-const script = outputFiles[0].text;
-const shareFile = {
-  name: "Food Tracker - Essai",
-  icon: { color: "deep-gray", glyph: "utensils" },
-  always_run_in_app: false,
-  share_sheet_inputs: [],
-  script,
-};
+  const script = outputFiles[0].text;
+  const shareFile = {
+    name,
+    icon: { color: "deep-gray", glyph },
+    always_run_in_app: false,
+    share_sheet_inputs: [],
+    script,
+  };
+  return {
+    [filename + ".js"]: script,
+    [filename + ".scriptable"]: JSON.stringify(shareFile, null, 2) + "\n",
+  };
+}
 const outputs = {
-  "FoodTracker-Pilot.js": script,
-  "FoodTracker-Pilot.scriptable": JSON.stringify(shareFile, null, 2) + "\n",
+  ...(await bundle(
+    "src/widgets/food/pilot.js",
+    "FoodTracker-Pilot",
+    "Food Tracker - Essai",
+    "utensils",
+    "// Food Tracker - Essai | Glance | Données de test uniquement."
+  )),
+  ...(await bundle(
+    "src/widgets/weather/weather.js",
+    "SmartWeather",
+    "Smart Weather",
+    "cloud",
+    "// Smart Weather | Glance"
+  )),
 };
 const checking = process.argv.includes("--check");
 const directory = new URL("dist/", root);
