@@ -6,7 +6,7 @@ Glance réunit trois widgets Scriptable à poser individuellement sur l’écran
 
 Le pilote enregistre des prises fictives Rose et Bleu, puis affiche leur somme dans le cercle. Avec 25 g Rose et 17 g Bleu, tu dois lire **42g** au-dessus du trait, puis **25 / 17** et **R / B**. La saisie fonctionne hors ligne. Le dossier d’essai est distinct du futur journal alimentaire.
 
-[Télécharger pour Scriptable](https://github.com/Samuel-Jspn/Glance/raw/eda2808d3f509e958cf60a079a7c136b7bfce4a7/dist/FoodTracker-Pilot.scriptable) · [Guide du test sur iPhone](https://github.com/Samuel-Jspn/Glance/blob/eda2808d3f509e958cf60a079a7c136b7bfce4a7/docs/test-iphone.md) · [Signaler le résultat](https://github.com/Samuel-Jspn/Glance/issues/3)
+[Télécharger pour Scriptable](https://github.com/Samuel-Jspn/Glance/raw/f4d17b9974024c50f96c17d68ae4af52611f32c5/dist/FoodTracker-Pilot.scriptable) · [Guide du test sur iPhone](https://github.com/Samuel-Jspn/Glance/blob/f4d17b9974024c50f96c17d68ae4af52611f32c5/docs/test-iphone.md) · [Signaler le résultat](https://github.com/Samuel-Jspn/Glance/issues/3)
 
 ## Les trois widgets
 
