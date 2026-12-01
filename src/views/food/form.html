@@ -44,7 +44,9 @@
       main {
         max-width: 32rem;
         margin: auto;
-        padding: 1.2rem max(1.1rem, env(safe-area-inset-right))
+        /* Full-screen Scriptable overlays its close and share controls. */
+        padding: max(7.25rem, calc(env(safe-area-inset-top, 0px) + 3.75rem))
+          max(1.1rem, env(safe-area-inset-right))
           max(2rem, env(safe-area-inset-bottom))
           max(1.1rem, env(safe-area-inset-left));
       }
