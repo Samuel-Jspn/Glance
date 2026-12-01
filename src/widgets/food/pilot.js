@@ -38,8 +38,13 @@ if (config.runsInWidget || config.runsInAccessoryWidget) {
     const choice = await prompt.presentAlert();
     if (choice < 0) break;
     if (choice === 2) {
-      await showEntryForm(openStore);
-      break;
+      try {
+        await showEntryForm(openStore);
+        break;
+      } catch (error) {
+        notice = "Ouverture du formulaire impossible. " + error.message;
+        continue;
+      }
     }
     try {
       const entry = newEntry(choice === 0 ? "rose" : "bleu", prompt.textFieldValue(0), UUID.string(), new Date());

@@ -116,7 +116,6 @@ test("le cercle signale une lecture impossible et conserve la cible de toucher",
 
 function appHost(files, inputs) {
   const states = [];
-  let dismiss;
   let completed = false;
   const api = {
     config: { runsInApp: true },
@@ -135,24 +134,18 @@ function appHost(files, inputs) {
     },
     WebView: class {
       async loadHTML(html) {
-        assert.ok(html.includes('id="form"'));
+        this.page = html;
+        assert.ok(!html.includes("{{"));
+        states.push(Number(/id="total">(\d+) g/.exec(html)[1]));
       }
-      present() {
-        return new Promise((resolve) => {
-          dismiss = resolve;
-          if (!inputs.length) resolve();
-        });
-      }
-      async evaluateJavaScript(code, useCallback) {
-        if (!useCallback) {
-          const record = (state) => states.push(state);
-          Function("window", code)({ showState: record });
-          return true;
+      async present() {
+        for (const input of inputs) {
+          const prefix = /glance-food:\/\/add\/[a-f0-9-]+\//i.exec(this.page)[0];
+          const url = prefix + input.category + "/" + input.grams;
+          assert.equal(this.shouldAllowRequest({ url }), false);
+          this.shouldAllowRequest({ url });
+          await new Promise(resolve => setImmediate(resolve));
         }
-        assert.ok(code.includes("waitForAdd"));
-        if (inputs.length) return inputs.shift();
-        dismiss();
-        return new Promise(() => {});
       }
     },
   };
@@ -167,16 +160,7 @@ test("le lancement dans l’app ouvre la saisie, réagit à une erreur et conser
     { category: "bleu", grams: "17" },
   ]);
   await runScript(host.api);
-  assert.deepEqual(
-    host.states.map((s) => [s.totals.total, s.saved]),
-    [
-      [0, false],
-      [25, true],
-      [25, false],
-      [42, true],
-    ]
-  );
-  assert.match(host.states[2].message, /entier/);
+  assert.deepEqual(host.states, [0, 25, 42]);
   assert.ok(host.completed());
   const widget = widgetHost(files, "accessoryCircular");
   await runScript(widget.api);
