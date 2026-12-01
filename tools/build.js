@@ -34,6 +34,7 @@ async function bundle(entry, filename, name, glyph, banner) {
   };
 }
 const outputs = {
+  ...(await bundle("src/widgets/food/tracker.js", "FoodTracker", "Food Tracker", "utensils", "// Food Tracker | Glance")),
   ...(await bundle(
     "src/widgets/agenda/agenda.js",
     "SmartAgenda",
