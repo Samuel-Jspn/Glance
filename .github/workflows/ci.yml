@@ -21,6 +21,4 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm ci
-      - run: npm run build
-      - run: npm test
-      - run: git diff --exit-code -- dist
+      - run: npm run check
