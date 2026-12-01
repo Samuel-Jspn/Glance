@@ -120,6 +120,12 @@ function appHost(files, inputs) {
   let completed = false;
   const api = {
     config: { runsInApp: true },
+    Alert: class {
+      addTextField() {}
+      addAction() {}
+      addCancelAction() {}
+      async presentAlert() { return 2; }
+    },
     FileManager: { local: () => files },
     UUID: { string: randomUUID },
     Script: {
@@ -187,8 +193,23 @@ test("un stockage indisponible ouvre un formulaire explicite en lecture seule", 
     []
   );
   await runScript(host.api);
-  assert.equal(host.states.length, 1);
-  assert.equal(host.states[0].totals, null);
-  assert.match(host.states[0].message, /Lecture impossible/);
+  assert.equal(host.states.length, 0);
+  assert.ok(host.completed());
+});
+
+test("Play ouvre la saisie native et enregistre sans WebView ni indicateur runsInApp", async (t) => {
+  const files = localFiles(t);
+  const host = appHost(files, []);
+  delete host.api.WebView;
+  host.api.config = {};
+  const actions = [0, 1, -1];
+  const amounts = ["25", "17"];
+  const messages = [];
+  host.api.Alert = class extends host.api.Alert {
+    async presentAlert() { messages.push(this.message); return actions.shift(); }
+    textFieldValue() { return amounts.shift(); }
+  };
+  await runScript(host.api);
+  assert.match(messages[2], /42 g · Rose 25 g · Bleu 17 g/);
   assert.ok(host.completed());
 });

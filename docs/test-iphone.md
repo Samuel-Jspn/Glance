@@ -6,7 +6,7 @@ Cet essai sert à vérifier le cercle de l’écran verrouillé, le toucher et l
 
 1. Installe et ouvre [Scriptable sur l’App Store](https://apps.apple.com/fr/app/scriptable/id1405459188).
 2. Depuis Safari, télécharge [FoodTracker-Pilot.scriptable](../dist/FoodTracker-Pilot.scriptable?raw=true). Si Safari affiche le texte du fichier, maintiens le lien et choisis l’option de téléchargement.
-3. Dans **Fichiers → Téléchargements**, ouvre le fichier avec Scriptable, ou utilise **Partager → Scriptable**. Confirme l’ajout et lance **Food Tracker - Essai** une fois. La saisie s’ouvre et affiche 0 g à la première installation.
+3. Dans **Fichiers → Téléchargements**, ouvre le fichier avec Scriptable, ou utilise **Partager → Scriptable**. Confirme l’ajout et lance **Food Tracker - Essai** une fois. Une fenêtre Scriptable affiche le total et un champ en grammes. Entre une quantité puis touche **Ajouter en Rose** ou **Ajouter en Bleu**. **Formulaire détaillé** ouvre la vue avec les raccourcis.
 
 **Si l’import ne s’affiche pas**, ouvre le [JavaScript complet](../dist/FoodTracker-Pilot.js) sur GitHub, copie le contenu brut du fichier, puis touche **+** dans Scriptable. Colle le code, nomme le script **Food Tracker - Essai**, puis lance-le. Ces deux méthodes installent le même programme.
 
@@ -21,7 +21,7 @@ Cet essai sert à vérifier le cercle de l’écran verrouillé, le toucher et l
 | Manipulation                                                                    | Résultat attendu                                                                                                                                                |
 | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Touche le widget et déverrouille l’iPhone si iOS le demande.                    | La saisie Rose/Bleu s’ouvre directement dans Scriptable.                                                                                                        |
-| Note les totaux de départ. Choisis Rose, puis touche **5 g**.                   | Le champ affiche 5 et les totaux restent identiques.                                                                                                            |
+| Note les totaux de départ. Ouvre **Formulaire détaillé**, choisis Rose, puis touche **5 g**.                   | Le champ affiche 5 et les totaux restent identiques.                                                                                                            |
 | Remplace 5 par **25**, puis touche **Ajouter**. Choisis Bleu et ajoute **17**.  | La saisie affiche immédiatement 42 g sur une installation neuve, avec 25 g Rose et 17 g Bleu. Sur un essai repris, ces valeurs s’ajoutent aux totaux de départ. |
 | Essaie 0, 1,5 et 1.5.                                                           | La saisie refuse ces trois valeurs et conserve les totaux.                                                                                                      |
 | Ferme la vue, quitte Scriptable, passe en mode avion et relance le script.      | Les trois valeurs sont encore présentes.                                                                                                                        |
