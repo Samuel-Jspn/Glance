@@ -1,0 +1,16 @@
+{
+  "fallback": { "latitude": 50.723, "longitude": 3.161, "name": "Tourcoing" },
+  "refreshMinutes": 15,
+  "oldMinutes": 60,
+  "expiryMinutes": 180,
+  "stormMinutes": 120,
+  "iceMinutes": 120,
+  "snowMinutes": 60,
+  "rainMinutes": 60,
+  "sunMinutes": 30,
+  "gustKmh": 60,
+  "fogMetres": 200,
+  "frostC": 0,
+  "heatFeelsC": 30,
+  "differenceC": 3
+}
