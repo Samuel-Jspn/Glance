@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Food Tracker</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f2f2f7;
+        --card: white;
+        --ink: #17171b;
+        --muted: #585861;
+        --line: #c4c4cc;
+        --rose: #a02457;
+        --bleu: #155eb0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111114;
+          --card: #202024;
+          --ink: #f7f7fa;
+          --muted: #b1b1b9;
+          --line: #52525b;
+          --rose: #ff93b9;
+          --bleu: #8cbeff;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          1rem/1.45 -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+      }
+      main {
+        max-width: 32rem;
+        margin: auto;
+        /* Full-screen Scriptable overlays its close and share controls. */
+        padding: max(7.25rem, calc(env(safe-area-inset-top, 0px) + 3.75rem))
+          max(1.1rem, env(safe-area-inset-right))
+          max(2rem, env(safe-area-inset-bottom))
+          max(1.1rem, env(safe-area-inset-left));
+      }
+      h1 {
+        font-size: 1.8rem;
+        letter-spacing: -0.035em;
+        margin: 0;
+      }
+      .note,
+      #status {
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+      .note {
+        margin: 0.15rem 0 1.4rem;
+      }
+      h2,
+      legend,
+      label[for="grams"] {
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      h2 {
+        margin: 0;
+      }
+      #total {
+        font-size: 2.85rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+        margin-bottom: 1.25rem;
+        overflow-wrap: anywhere;
+      }
+      fieldset {
+        border: 0;
+        margin: 0 0 1rem;
+        padding: 0;
+        min-width: 0;
+      }
+      legend {
+        margin-bottom: 0.45rem;
+      }
+      .categories {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+      .choice {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding: 0.7rem 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 0.85rem;
+        background: var(--card);
+      }
+      .choice:has(input:checked) {
+        border-color: currentColor;
+        outline: 1px solid currentColor;
+      }
+      .rose {
+        color: var(--rose);
+      }
+      .bleu {
+        color: var(--bleu);
+      }
+      .choice input {
+        accent-color: currentColor;
+        width: 1.1rem;
+        height: 1.1rem;
+      }
+      .choice output {
+        grid-column: 1/-1;
+        color: var(--ink);
+        font-size: 1.25rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      #grams {
+        display: block;
+        width: 100%;
+        margin: 0.4rem 0 0.6rem;
+        padding: 0.7rem 0.8rem;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 0.7rem;
+        font: inherit;
+      }
+      .quick {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.45rem;
+      }
+      button {
+        min-height: 44px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 0.7rem;
+        font: inherit;
+        font-weight: 600;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+      #add {
+        margin-top: 0.9rem;
+        width: 100%;
+        color: var(--card);
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+      #add:disabled {
+        opacity: 0.48;
+      }
+      #status {
+        min-height: 1.5em;
+        margin-bottom: 0;
+      }
+      section,details{margin-top:1.2rem}select,input{font:inherit;max-width:100%}#editor label{display:block;margin:.5rem 0}summary{cursor:pointer;font-weight:600;padding:.75rem 0}.bar{height:.65rem;display:flex;margin:.4rem 0}.bar i:first-child{background:var(--rose)}.bar i:last-child{background:var(--bleu)}article{border-top:1px solid var(--line);padding:.6rem 0}button{padding:.35rem .65rem}p{overflow-wrap:anywhere}
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Food Tracker</h1>
+      <p class="note">Journée alimentaire du {{date}}</p>
+      <h2>Total de la journée</h2>
+      <div id="total">{{total}} g</div>
+      <form id="form">
+        <fieldset>
+          <legend>Catégorie</legend>
+          <div class="categories">
+            <label class="choice rose"
+              ><span>Rose</span
+              ><input
+                type="radio"
+                name="category"
+                value="rose"
+                checked /><output id="rose">{{rose}} g</output></label
+            >
+            <label class="choice bleu"
+              ><span>Bleu</span
+              ><input type="radio" name="category" value="bleu" /><output
+                id="bleu"
+                >{{bleu}} g</output
+              ></label
+            >
+          </div>
+        </fieldset>
+        <label for="grams">Quantité en grammes</label>
+        <input
+          id="grams"
+          name="grams"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]*[1-9][0-9]*"
+          required
+          autocomplete="off" />
+        <div class="quick" aria-label="Quantités rapides">
+          <button type="button" value="1">1 g</button
+          ><button type="button" value="5">5 g</button>
+          <button type="button" value="10">10 g</button
+          ><button type="button" value="15">15 g</button>
+        </div>
+        <button id="add" type="submit">Ajouter</button>
+      </form>
+      <p id="status" role="status" aria-live="polite">{{message}}</p>
+      <h2>Prises de cette journée</h2><div id="entries"></div>
+      <button type="button" id="closeDay">Nouvelle journée</button>
+      <section id="confirmation" hidden><p id="question"></p><button id="yes"></button> <button id="zero" hidden>Confirmer 0 g</button> <button id="cancel">Annuler</button></section>
+      <section id="editor" hidden><h2>Corriger la prise</h2><label>Catégorie <select id="ec"><option value="rose">Rose</option><option value="bleu">Bleu</option></select></label> <label>Grammes <input id="eg" inputmode="numeric"></label> <label>Date et heure <input type="datetime-local" id="et" step="1"></label><button id="applyEdit">Enregistrer</button> <button id="cancelEdit">Annuler</button></section>
+      <details id="history"><summary>Historique et statistiques</summary><label>Période <select id="period"><option value="7">7 jours</option><option value="14">14 jours</option><option value="30">30 jours</option><option value="0">Tout</option></select></label><p id="stats"></p><div id="days"></div></details>
+    </main>
+<script>
+const data={{DATA}}, ticket="{{ticket}}";
+const el=id=>document.getElementById(id);
+const active=data.sessions[data.sessions.length-1];
+let busy=false, editing, pending;
+function send(action) {
+  if(busy)return;
+  busy=true;
+  location.href="glance-journal://write/"+ticket+"/"+encodeURIComponent(JSON.stringify(action));
+}
+function button(label,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;return b;}
+function text(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n;}
+function confirmAction(message,label,fn,zero){
+  pending=fn;el("question").textContent=message;el("yes").textContent=label;
+  el("zero").hidden=!zero;el("confirmation").hidden=false;el("confirmation").scrollIntoView({block:"center"});
+}
+el("cancel").onclick=()=>el("confirmation").hidden=true;
+el("yes").onclick=()=>pending(false);
+el("zero").onclick=()=>pending(true);
+el("closeDay").onclick=()=>confirmAction(active.entries.length?"Clôturer cette journée et démarrer la suivante à zéro ?":"Aucune prise. Clôturer avec une journée sans données ou confirmer zéro gramme ?",
+active.entries.length?"Clôturer":"Sans données",zero=>send({kind:"close",sessionId:active.id,zero}),!active.entries.length);
+function localInput(date){
+  const d=new Date(date);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,19);
+}
+function list(parent,s){
+  if(!s.entries.length)text(parent,"p",s.zero?"0 g confirmé":"Aucune prise enregistrée.");
+  for(const entry of [...s.entries].sort((a,b)=>b.recordedAt.localeCompare(a.recordedAt))){
+    const row=text(parent,"article","");
+    text(row,"p",new Date(entry.recordedAt).toLocaleString("fr-FR")+" · "+entry.grams+" g · "+entry.category);
+    row.append(button("Corriger",()=>{
+      editing={sessionId:s.id,entryId:entry.id};el("ec").value=entry.category;el("eg").value=entry.grams;el("et").value=localInput(entry.recordedAt);
+      el("editor").hidden=false;el("editor").scrollIntoView({block:"center"});
+    }),button("Supprimer",()=>confirmAction("Supprimer cette prise de "+entry.grams+" g ?","Supprimer",()=>send({kind:"remove",sessionId:s.id,entryId:entry.id}))));
+  }
+}
+el("applyEdit").onclick=()=>{
+  const time=new Date(el("et").value);
+  if(!Number.isFinite(+time)|| !/^[0-9]+$/.test(el("eg").value)|| Number(el("eg").value)<=0){el("status").textContent="Vérifie la quantité et l’heure.";el("status").scrollIntoView();return;}
+  send({...editing,kind:editing.entryId?"edit":"add",category:el("ec").value,grams:el("eg").value,recordedAt:time.toISOString()});
+};
+el("cancelEdit").onclick=()=>el("editor").hidden=true;
+list(el("entries"),active);
+for(const b of document.querySelectorAll(".quick button"))b.onclick=()=>el("grams").value=b.value;
+el("form").onsubmit=e=>{e.preventDefault();if(el("form").reportValidity())send({kind:"add",sessionId:active.id,category:el("form").elements.category.value,grams:el("grams").value});};
+function draw(){
+ const report=data.reports[el("period").value], container=el("days");
+ container.replaceChildren();
+ el("stats").textContent=report.mean===null?"Aucune journée terminée avec une quantité renseignée.":"Moyenne "+report.mean.toLocaleString("fr-FR",{maximumFractionDigits:1})+" g · Min "+report.min+" g · Max "+report.max+" g";
+ for(const r of [...report.rows].reverse()){
+   const s=data.sessions.find(d=>d.id===r.id), details=document.createElement("details");container.append(details);
+   text(details,"summary",s.labelDate+" · "+(r.measured?r.totals.total+" g":"Sans données"));
+   const bar=text(details,"div","");bar.className="bar";details.before(bar);
+   for(const c of ["rose","bleu"]){const part=text(bar,"i","");part.style.width=(100*r.totals[c]/(report.max||1))+"%";}
+   text(details,"p","Rose "+r.totals.rose+" g · Bleu "+r.totals.bleu+" g");
+   list(details,s);
+   if(!s.entries.length)details.append(button(s.zero?"Marquer sans données":"Confirmer 0 g",()=>send({kind:"zero",sessionId:s.id,zero:!s.zero})));
+   details.append(button("Ajouter une prise oubliée",()=>{editing={sessionId:s.id};el("ec").value="rose";el("eg").value="";el("et").value=localInput(s.startedAt);el("editor").hidden=false;el("editor").scrollIntoView();}));
+ }
+}
+el("period").onchange=draw;draw();
+</script></body></html>
