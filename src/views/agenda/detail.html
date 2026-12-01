@@ -72,11 +72,28 @@
         >
         <p id="error" role="alert">{{ERROR}}</p>
         <button id="sample">Préremplir un exemple fictif</button>
+        <button id="undo" hidden>Rétablir mon brouillon</button>
+        <p id="feedback" role="status"></p>
         <button id="save">Enregistrer</button>
       </details>
     </main>
     <script>
-      document.getElementById("sample").onclick=()=>{if(confirm("Remplacer le brouillon par un exemple fictif ?"))document.getElementById("plan").value={{SAMPLE}};};
+      const plan = document.getElementById("plan");
+      const undo = document.getElementById("undo");
+      const feedback = document.getElementById("feedback");
+      let previous = null;
+      document.getElementById("sample").onclick = () => {
+        if (previous === null) previous = plan.value;
+        plan.value = {{SAMPLE}};
+        undo.hidden = false;
+        feedback.textContent = "Exemple chargé pour maintenant. Touche Enregistrer pour l’appliquer.";
+      };
+      undo.onclick = () => {
+        plan.value = previous;
+        previous = null;
+        undo.hidden = true;
+        feedback.textContent = "Brouillon rétabli.";
+      };
       document.getElementById("save").onclick=()=>{location.href="glance-agenda://save";};
     </script>
   </body>

@@ -1,5 +1,5 @@
 import { accessory, centeredRow, singleLine } from "../../core/accessory.js";
-import { today, timeLabel, validate } from "./schedule.js";
+import { days, today, timeLabel, validate } from "./schedule.js";
 import example from "../../../config/schedule.example.json";
 import template from "../../views/agenda/detail.html";
 
@@ -109,12 +109,20 @@ function page(raw, error = "") {
         })
         .join("") +
       "</ul>";
+  // Place the two sample posts around the current hour, including across midnight.
+  const sample = JSON.parse(empty);
+  const hourLabel = hour => String(hour % 24).padStart(2, "0") + ":00";
+  example.monday.forEach((slot, index) => {
+    const hour = now.getHours() + index;
+    const day = days[(now.getDay() + Math.floor(hour / 24)) % 7];
+    sample[day].push({...slot, start: hourLabel(hour), end: hourLabel(hour + 1)});
+  });
   const values = {
     DAY: content,
     OPEN: error ? "open" : "",
     PLAN: escape(raw),
     ERROR: escape(error),
-    SAMPLE: JSON.stringify(JSON.stringify(example, null, 2)),
+    SAMPLE: JSON.stringify(JSON.stringify(sample, null, 2)),
   };
   return template.replace(
     /{{(DAY|OPEN|PLAN|ERROR|SAMPLE)}}/g,
