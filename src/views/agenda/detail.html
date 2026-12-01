@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Smart Agenda</title>
+    <style>
+      body {
+        max-width: 36rem;
+        margin: auto;
+        padding: max(7.25rem, calc(env(safe-area-inset-top) + 3.75rem)) 1.15rem
+          3rem;
+        font:
+          1rem/1.5 -apple-system,
+          sans-serif;
+      }
+      h1 {
+        margin: 0;
+      }
+      li {
+        padding: 0.75rem 0.4rem;
+        border-bottom: 1px solid GrayText;
+        list-style: none;
+      }
+      ul {
+        padding: 0;
+      }
+      .active {
+        border-left: 3px solid currentColor;
+        padding-left: 0.8rem;
+      }
+      small {
+        display: block;
+      }
+      details {
+        margin-top: 1.75rem;
+      }
+      textarea {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 17rem;
+        font: 1rem/1.4 monospace;
+      }
+      button,
+      summary {
+        font: inherit;
+        padding: 0.6rem;
+      }
+      button {
+        margin: 0.4rem 0;
+      }
+      #error {
+        color: light-dark(#a32323, #ffabab);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Smart Agenda</h1>
+      {{DAY}}
+      <details {{OPEN}}>
+        <summary>Modifier le planning</summary>
+        <p>
+          Utilise les noms de jours en anglais et les heures au format 24 h. Un
+          créneau dont la fin précède le début se termine le lendemain.
+        </p>
+        <textarea id="plan" aria-label="Planning hebdomadaire">
+{{PLAN}}</textarea
+        >
+        <p id="error" role="alert">{{ERROR}}</p>
+        <button id="sample">Préremplir un exemple fictif</button>
+        <button id="save">Enregistrer</button>
+      </details>
+    </main>
+    <script>
+      document.getElementById("sample").onclick=()=>{if(confirm("Remplacer le brouillon par un exemple fictif ?"))document.getElementById("plan").value={{SAMPLE}};};
+      document.getElementById("save").onclick=()=>{location.href="glance-agenda://save";};
+    </script>
+  </body>
+</html>
