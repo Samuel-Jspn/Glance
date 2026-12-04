@@ -3,6 +3,10 @@ node_modules/
 
 # Build outputs
 dist/
+!/dist/
+/dist/*
+!/dist/FoodTracker-Pilot.js
+!/dist/FoodTracker-Pilot.scriptable
 build/
 .next/
 out/
@@ -34,3 +38,16 @@ Thumbs.db
 
 # TypeScript
 *.tsbuildinfo
+
+# Local iPhone data, exports, personal configuration and staged writes
+/data/
+/local/
+/backups/
+Glance-Pilot-Food-*/
+/config/*.json
+!/config/*.example.json
+schedule.json
+weather.json
+food.json
+sessions.json
+*.part
